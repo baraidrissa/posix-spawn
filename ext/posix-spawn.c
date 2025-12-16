@@ -195,9 +195,17 @@ posixspawn_file_actions_addopen(VALUE key, VALUE val, posix_spawn_file_actions_t
  * Returns ST_DELETE if one of the handlers performed an operation; ST_CONTINUE
  * if not.
  */
+/*
+ * prova fix problemi con gcc debian13
+ * https://github.com/rtomayko/posix-spawn/issues/92
+ *   static int
+ *   posixspawn_file_actions_operations_iter(VALUE key, VALUE val, posix_spawn_file_actions_t *fops)
+ */
 static int
-posixspawn_file_actions_operations_iter(VALUE key, VALUE val, posix_spawn_file_actions_t *fops)
+posixspawn_file_actions_operations_iter(VALUE key, VALUE val, VALUE arg)
 {
+    posix_spawn_file_actions_t *fops = (posix_spawn_file_actions_t *)arg;
+
 	int act;
 
 	act = posixspawn_file_actions_addclose(key, val, fops);
